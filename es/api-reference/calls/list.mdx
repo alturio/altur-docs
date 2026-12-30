@@ -3,8 +3,53 @@ title: 'Listar llamadas'
 openapi: 'GET /calls'
 ---
 
-Usa este endpoint para obtener llamadas entrantes o salientes del proyecto asociado con la clave de API. Solicita una dirección y una ventana de hasta un día; después sigue `pagination.next_cursor` con los mismos filtros hasta que `has_next` sea falso.
+Consulta las llamadas entrantes o salientes del proyecto asociado a tu clave de API. Elige una dirección y un intervalo de hasta un día. Ambos extremos del intervalo son inclusivos.
 
 <Info>
-  **Límite de velocidad:** 1 solicitud por segundo. Las respuestas contienen un máximo de 100 llamadas.
+  Puedes hacer una solicitud por segundo por clave de API y obtener hasta 100 llamadas por página. Si recibes un error 429, espera los segundos indicados en `Retry-After` y vuelve a solicitar la misma página.
 </Info>
+
+## Identificar llamadas facturadas sin grabación
+
+Usa `hasRecording=false` para obtener solo las llamadas cuyo `recording_url` es `null`. Esto incluye las llamadas fallidas y las que no tienen audio. Con `hasRecording=true` obtienes solo llamadas con un enlace a la grabación. Omite el filtro para incluir ambos grupos.
+
+Este ejemplo consulta un día de llamadas salientes e imprime los ID con `billed_duration > 0`. La comparación se hace en el cliente. En cada página conserva los filtros y usa `pagination.next_cursor` hasta que `pagination.has_next` sea `false`.
+
+```python
+import os
+import time
+
+import requests
+
+headers = {"Authorization": f"api-key {os.environ['ALTUR_API_KEY']}"}
+params = {
+    "type": "outbound",
+    "createdAfter": "2026-11-24T00:00:00-06:00",
+    "createdBefore": "2026-11-24T23:59:59.999999-06:00",
+    "hasRecording": "false",
+    "pageSize": 100,
+}
+
+while True:
+    for attempt in range(4):
+        response = requests.get(
+            "https://api.altur.io/api/v1.0/calls",
+            headers=headers, params=params, timeout=30,
+        )
+        if response.status_code != 429 or attempt == 3:
+            response.raise_for_status()
+            break
+        time.sleep(max(1, int(response.headers.get("Retry-After", "1"))))
+
+    page = response.json()
+    for call in page["calls"]:
+        if call["billed_duration"] > 0:
+            print(call["id"])
+
+    if not page["pagination"]["has_next"]:
+        break
+    params["cursor"] = page["pagination"]["next_cursor"]
+    time.sleep(1)
+```
+
+Para verificar la entrega por SFTP, consulta las llamadas con `hasRecording=true`. Si los nombres de los archivos incluyen el ID de la llamada (configuración predeterminada), compara cada `id` con los archivos recibidos. El enlace por sí solo no confirma la entrega por SFTP.

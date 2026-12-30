@@ -1379,6 +1379,15 @@
             }
           },
           {
+            "name": "hasRecording",
+            "in": "query",
+            "description": "Usa true para llamadas con enlace de grabación y false cuando recording_url es null. Omite el filtro para incluir ambos grupos.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "name": "cursor",
             "in": "query",
             "description": "Cursor opaco de la página anterior; reutiliza los mismos filtros.",
@@ -2005,8 +2014,9 @@
             "example": ["interested", "callback"]
           },
           "recording_url": {
-            "description": "URL to fetch the call recording",
+            "description": "URL para obtener la grabación de la llamada. null en llamadas fallidas y en llamadas sin audio.",
             "type": "string",
+            "nullable": true,
             "example": "/api/v1.0/call/call_abc123def456/recording"
           },
           "policy_evaluation": {

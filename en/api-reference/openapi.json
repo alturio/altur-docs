@@ -1379,6 +1379,15 @@
             }
           },
           {
+            "name": "hasRecording",
+            "in": "query",
+            "description": "Use true for calls with a recording link and false for calls with a null recording_url. Omit to include both groups.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "name": "cursor",
             "in": "query",
             "description": "Opaque cursor returned by the previous page; reuse the same filters.",
@@ -2026,8 +2035,9 @@
             ]
           },
           "recording_url": {
-            "description": "URL to fetch the call recording",
+            "description": "URL to fetch the call recording. null for failed calls and calls without audio.",
             "type": "string",
+            "nullable": true,
             "example": "/api/v1.0/call/call_abc123def456/recording"
           },
           "policy_evaluation": {
