@@ -6,3 +6,28 @@ openapi: 'GET /campaigns/{id}/calls'
 <Info>
   **Límite de Tasa:** 12 solicitudes por segundo
 </Info>
+
+## Verificar las grabaciones de una campaña
+
+Para consultar una campaña, usa `GET /api/v1.0/campaigns/42/calls?pageIndex=0&pageSize=100`. Pasa `pagination.next_page` como `pageIndex` hasta que sea `null`.
+
+En este extracto de la respuesta, ambas llamadas tienen duración facturada. Solo la segunda tiene una grabación disponible.
+
+```json
+{
+  "calls": [
+    {
+      "id": "cll_123",
+      "billed_duration": 1,
+      "recording_url": null
+    },
+    {
+      "id": "cll_456",
+      "billed_duration": 28,
+      "recording_url": "/api/v1.0/call/cll_456/recording"
+    }
+  ]
+}
+```
+
+Al igual que en [Listar llamadas](/es/api-reference/calls/list), `recording_url` es `null` si la llamada falló o no tiene audio. Para filtrar por disponibilidad en todo el proyecto, usa `hasRecording` en ese endpoint. Si los nombres de los archivos en el SFTP incluyen el ID de la llamada (configuración predeterminada), usa el `id` para verificar que recibiste cada grabación.

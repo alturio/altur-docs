@@ -6,3 +6,28 @@ openapi: 'GET /campaigns/{id}/calls'
 <Info>
   **Rate Limit:** 12 requests per second
 </Info>
+
+## Check recordings for one campaign
+
+Request `GET /api/v1.0/campaigns/42/calls?pageIndex=0&pageSize=100`. Pass `pagination.next_page` as the next `pageIndex` until it is `null`.
+
+In this response excerpt, both calls have a billed duration. Only the second has a recording available.
+
+```json
+{
+  "calls": [
+    {
+      "id": "cll_123",
+      "billed_duration": 1,
+      "recording_url": null
+    },
+    {
+      "id": "cll_456",
+      "billed_duration": 28,
+      "recording_url": "/api/v1.0/call/cll_456/recording"
+    }
+  ]
+}
+```
+
+As in [List Calls](/en/api-reference/calls/list), `recording_url` is `null` for failed calls and calls without audio. To filter by recording availability across the project, use `hasRecording` on that endpoint. If your SFTP filenames include the call ID (the default), match each recorded call's `id` against the files you received to confirm delivery.
