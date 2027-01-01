@@ -1786,23 +1786,25 @@
       },
       "CampaignScheduleDay": {
         "type": "object",
+        "required": ["active", "startTime", "stopTime"],
         "properties": {
           "startTime": {
-            "description": "Start time of the Campaign on Monday",
+            "description": "Time the Campaign starts that day, as `HH:MM` in 24-hour format. Must be before `stopTime`.",
             "type": "string"
           },
           "stopTime": {
-            "description": "End time of the Campaign on Monday",
+            "description": "Time the Campaign stops that day, as `HH:MM` in 24-hour format.",
             "type": "string"
           },
           "active": {
-            "description": "Boolean describing if the Campaign is active on Monday",
+            "description": "Whether the Campaign runs that day.",
             "type": "boolean"
           }
         }
       },
       "CampaignSchedule": {
         "type": "object",
+        "description": "Weekly hours, in the Campaign's `timezone`.",
         "properties": {
           "mon": {
             "description": "Monday",

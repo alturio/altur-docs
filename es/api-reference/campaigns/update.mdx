@@ -23,6 +23,26 @@ Las campañas finalizadas son de solo lectura y devuelven `409 CAMPAIGN_FINISHED
 
 Los campos de ciclo solo pueden actualizarse en campañas con ciclos habilitados (`400 CYCLES_NOT_ENABLED` en otro caso). `schedule`, `schedule_start_date` y `schedule_end_date` solo son válidos cuando `cycles.mode` es `scheduled` (`400 SCHEDULED_MODE_ONLY` en otro caso).
 
+## Actualizaciones de Horario
+
+<Warning>
+  `scheduling` reemplaza la semana completa. Los días que omitas se guardan como inactivos, así que envía todos los días en que deba correr la campaña.
+</Warning>
+
+Cada día que envíes necesita `active`, `startTime` y `stopTime`, incluso los inactivos. Un `scheduling` vacío devuelve un `400`. Para dejar los horarios como están, omite el campo.
+
+Con esto la campaña corre solo de lunes a miércoles:
+
+```json
+{
+  "scheduling": {
+    "mon": { "active": true, "startTime": "09:00", "stopTime": "18:00" },
+    "tue": { "active": true, "startTime": "09:00", "stopTime": "18:00" },
+    "wed": { "active": true, "startTime": "09:00", "stopTime": "18:00" }
+  }
+}
+```
+
 ## Ejemplos
 
 ### Renombrar campaña y reducir reintentos

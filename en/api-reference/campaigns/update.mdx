@@ -23,6 +23,26 @@ Finished campaigns are read-only and return `409 CAMPAIGN_FINISHED` on any PATCH
 
 Cycle fields can only be updated on campaigns that have cycles enabled (`400 CYCLES_NOT_ENABLED` otherwise). `schedule`, `schedule_start_date`, and `schedule_end_date` are only valid when `cycles.mode` is `scheduled` (`400 SCHEDULED_MODE_ONLY` otherwise).
 
+## Schedule Updates
+
+<Warning>
+  `scheduling` replaces the whole week. Days you leave out are saved as inactive, so send every day the campaign should run.
+</Warning>
+
+Each day you send needs `active`, `startTime` and `stopTime`, inactive days included. An empty `scheduling` returns a `400`. To leave the hours as they are, omit the field.
+
+This runs the campaign from Monday to Wednesday only:
+
+```json
+{
+  "scheduling": {
+    "mon": { "active": true, "startTime": "09:00", "stopTime": "18:00" },
+    "tue": { "active": true, "startTime": "09:00", "stopTime": "18:00" },
+    "wed": { "active": true, "startTime": "09:00", "stopTime": "18:00" }
+  }
+}
+```
+
 ## Examples
 
 ### Rename a campaign and tighten retries

@@ -22,6 +22,10 @@ openapi: 'POST /campaigns'
 
 Sending a channel-only field for the wrong `integration_type` returns a `400 INVALID_REQUEST`.
 
+## Schedule
+
+`scheduling` is optional. Without it, the hours are 08:00 to 21:00 every day, in the campaign's `timezone`. If you send it, days you leave out are saved as inactive, and each day you send needs `active`, `startTime` and `stopTime`.
+
 ## Cycles
 
 `cycles` is optional. When `cycles.enabled` is `false` (or omitted), the rest of the cycles block is ignored. When `cycles.mode` is `cooldown`, `schedule*` fields are rejected. Cycles can be enabled only at creation time; `cycles.enabled` and `cycles.mode` are immutable thereafter.
