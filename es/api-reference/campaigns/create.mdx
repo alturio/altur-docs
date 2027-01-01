@@ -22,6 +22,10 @@ openapi: 'POST /campaigns'
 
 Enviar un campo exclusivo del canal contrario devuelve `400 INVALID_REQUEST`.
 
+## Horario
+
+`scheduling` es opcional. Sin él, el horario es de 08:00 a 21:00 todos los días, en la `timezone` de la campaña. Si lo envías, los días que omitas se guardan como inactivos, y cada día que envíes necesita `active`, `startTime` y `stopTime`.
+
 ## Ciclos
 
 `cycles` es opcional. Cuando `cycles.enabled` es `false` (u omitido), el resto del bloque se ignora. Cuando `cycles.mode` es `cooldown`, los campos `schedule*` se rechazan. Los ciclos solo se pueden habilitar al crear; `cycles.enabled` y `cycles.mode` son inmutables después.

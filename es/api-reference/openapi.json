@@ -1784,58 +1784,60 @@
           }
         }
       },
-      "CampaignScheduleDay":{
+      "CampaignScheduleDay": {
         "type": "object",
+        "required": ["active", "startTime", "stopTime"],
         "properties": {
           "startTime": {
-            "description": "Start time of the Campaign on Monday",
+            "description": "Hora en que la Campaña empieza ese día, como `HH:MM` en formato de 24 horas. Debe ser anterior a `stopTime`.",
             "type": "string"
           },
           "stopTime": {
-            "description": "End time of the Campaign on Monday",
+            "description": "Hora en que la Campaña termina ese día, como `HH:MM` en formato de 24 horas.",
             "type": "string"
           },
           "active": {
-            "description": "Boolean describing if the Campaign is active on Monday",
+            "description": "Indica si la Campaña corre ese día.",
             "type": "boolean"
           }
         }
       },
-      "CampaignSchedule":{
+      "CampaignSchedule": {
         "type": "object",
+        "description": "Horario semanal, en la `timezone` de la Campaña.",
         "properties": {
           "mon": {
-            "description": "Monday",
+            "description": "Lunes",
             "type": "object",
             "$ref": "#/components/schemas/CampaignScheduleDay"
           },
           "tue": {
-            "description": "Tuesday",
+            "description": "Martes",
             "type": "object",
             "$ref": "#/components/schemas/CampaignScheduleDay"
           },
           "wed": {
-            "description": "Wednesday",
+            "description": "Miércoles",
             "type": "object",
             "$ref": "#/components/schemas/CampaignScheduleDay"
           },
           "thu": {
-            "description": "Thursday",
+            "description": "Jueves",
             "type": "object",
             "$ref": "#/components/schemas/CampaignScheduleDay"
           },
           "fri": {
-            "description": "Friday",
+            "description": "Viernes",
             "type": "object",
             "$ref": "#/components/schemas/CampaignScheduleDay"
           },
           "sat": {
-            "description": "Saturday",
+            "description": "Sábado",
             "type": "object",
             "$ref": "#/components/schemas/CampaignScheduleDay"
           },
           "sun": {
-            "description": "Sunday",
+            "description": "Domingo",
             "type": "object",
             "$ref": "#/components/schemas/CampaignScheduleDay"
           }
